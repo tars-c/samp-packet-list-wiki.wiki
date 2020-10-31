@@ -1,0 +1,480 @@
+# Outgoing RPCs
+
+## Actors
+
+* ### ShowActor - ID: 171
+> **Parameters:** UINT16 wActorID, UINT32 SkinID, float X, float Y, float Z, float Angle, float Health, bool Invulnerable
+
+* ### HideActor - ID: 172
+> **Parameters:** UINT16 wActorID
+
+* ### ApplyActorAnimation - ID: 173
+> **Parameters:** UINT16 wActorID, UINT8 AnimLibLength, char AnimLib[], UINT8 AnimNameLength, char AnimName[], float fDelta, bool loop, bool lockx, bool locky, bool freeze, UINT32 time
+
+* ### ClearActorAnimation - ID: 174
+> **Parameters:** UINT16 wActorID
+
+* ### SetActorFacingAngle - ID: 175
+> **Parameters:** UINT16 wActorID, float angle
+
+* ### SetActorPos - ID: 176
+> **Parameters:** UINT16 wActorID, float x, float y, float z
+
+* ### SetActorHealth - ID: 178
+> **Parameters:** UINT16 wActorID, float health
+
+## Attached Objects
+
+* ### SetPlayerAttachedObject - ID: 113
+> **Parameters:** UINT16 playerid, UINT32 Index, bool create, UINT32 Model, UINT32 bone, float fOffsetX, float fOffsetY, float fOffsetZ, float fRotX, float fRotY, float fRotZ, float fScaleX, float fScaleY, float fScaleZ, INT32 materialcolor1, INT32 materialcolor2
+
+>**Additional Information:** This RPC can be used to Attach/Remove objects from players. To attach, the 3rd parameter (bool create) must be true. To remove, send the first three parameters only and make sure the 3rd one is false.
+
+## Chat Bubble
+
+* ### ChatBubble - ID: 59
+> **Parameters:** UINT16 playerid, UINT32 color, float drawDistance, UINT32 expiretime, UINT8 textLength, char text[]
+
+## Checkpoints
+
+* ### DisableCheckpoint - ID: 37
+> **Parameters:** There are no parameters, just send this RPC to the player you wish to disable the checkpoint.
+
+* ### SetRaceCheckpoint - ID: 38
+> **Parameters:** UINT8 type, float X, float Y, float Z, float nextposX, float nextposY, float nextposZ, float radius
+
+* ### DisableRaceCheckpoint - ID: 39
+> **Parameters:** There are no parameters, just send this RPC to the player you wish to disable the checkpoint.
+
+* ### SetCheckpoint - ID: 107
+> **Parameters:** float x, float y, float z, float radius
+
+## Dialogs
+
+* ### ShowDialog - ID: 61
+> **Parameters:** UINT16 wDialogID, UINT8 bDialogStyle, UINT8 bTitleLength, char[] szTitle, UINT8 bButton1Len, char[] szButton1, UINT8 bButton2Len, char[] szButton2, CSTRING szInfo
+
+## Gang Zones
+
+* ### AddGangZone - ID: 108
+> **Parameters:** UINT16 wGangZoneID, float min_x, float min_y, float max_x, float max_y, UINT32 color
+
+* ### GangZoneDestroy - ID: 120
+> **Parameters:** UINT16 wGangZoneID
+
+* ### GangZoneFlash - ID: 121
+> **Parameters:** UINT16 wGangZoneID, UINT32 color
+
+* ### GangZoneStopFlash - ID: 85
+> **Parameters:** UINT16 wGangZoneID
+
+## Game Text
+
+* ### ShowGameText - ID: 73
+> **Parameters:** UINT32 dStyle, UINT32 dTime, UINT32 dMessageLength, char Message[]
+
+## Gravity
+
+* ### SetGravity - ID: 146
+> **Parameters:** float gravity
+
+## Map Icons
+
+* ### SetPlayerMapIcon - ID: 56
+> **Parameters:** UINT8 bIconID, float posX, float posY, float posZ, UINT8 type, UINT32 color, UINT8 style
+
+* ### RemovePlayerMapIcon - ID: 144
+> **Parameters:** UINT8 bIconID
+
+## Menus
+
+* ### ShowMenu - ID: 77
+> **Parameters:** UINT8 MenuID
+
+* ### HideMenu - ID: 78
+> **Parameters:** UINT8 MenuID
+
+## Name Tags
+
+* ### ShowPlayerNameTag - ID: 80
+> **Parameters:** UINT16 wPlayerID, UINT8 show
+
+## Objects
+
+* ### CreateObject - ID: 44
+> **Parameters:** UINT16 wObjectID, UINT32 ModelID, float x, float y, float z, float rotx, float roty, float rotz, float DrawDistance, UINT8 NoCameraCol, UINT16 attachedObject, UINT16 attachedVehicle, float AttachOffsetX, float AttachOffsetY, float AttachOffsetZ, float AttachRotX, float AttachRotY, float AttachRotZ, UINT8 SyncRotation
+
+>**Additional Information:** This RPC has multiple usages, such as determining if the object is attached to a vehicle or object. If you don't want this object to be attached to an object or vehicle, just make sure the parameters "attachedVehicle" or "attachedObject" have the value -1.
+
+* ### SetPlayerObjectMaterial(Text)- ID: 84
+> **Parameters For Material:** UINT16 wObjectID, UINT8 MaterialType, UINT8 MaterialID, UINT16 ModelID, UINT8 libraryNameLength, char libraryName[], UINT8 textureNameLength, char textureName[], UINT32 color
+
+> **Parameters For MaterialText:** UINT16 wObjectID, UINT8 MaterialType, UINT8 MaterialID, UINT8 MaterialSize, UINT8 fontNameLength, char fontName[], UINT8 FontSize, UINT8 Bold, UNIT32 FontColor, UNIT32 BackgroundColor, UNIT8 Align, CSTRING text[2048]
+
+>**Additional Information:** Incognito's Streamer plugin uses this RPC, too. This RPC has multiple usages, you have to check for MaterialType to see if it's SetPlayerObjectMaterial or SetPlayerObjectMaterial.
+
+* ### AttachObjectToPlayer - ID: 75
+> **Parameters:** UINT16 wObjectID, UINT16 wPlayerID, float x, float y, float z, float Rotx, float Roty, float Rotz
+
+* ### SelectObject - ID: 27
+> **Parameters:** UINT16 wObjectID
+
+* ### CancelEdit - ID: 28
+> **Parameters:** UINT16 wPlayerID
+
+* ### SetObjectPos - ID: 45
+> **Parameters:** UINT16 wObjectID, float x, float y, float z
+
+* ### SetObjectRotation - ID: 46
+> **Parameters:** UINT16 wObjectID, float rotX, float rotY, float rotZ
+
+* ### DestroyObject - ID: 47
+> **Parameters:** UINT16 wObjectID
+
+* ### StopObject - ID: 122
+> **Parameters:** UINT16 wObjectID
+
+## Pickups
+
+* ### CreatePickup - ID: 95
+> **Parameters:** UINT32 dPickupID, UINT32 dModelID, UINT32 dSpawnType, float x, float y, float z
+
+## Player
+
+* ### SetPlayerFacingAngle - ID: 19
+> **Parameters:** float angle
+
+* ### ServerJoin - ID: 137
+> **Parameters:** UINT16 wPlayerID, INT32 unknown, UINT8 isNPC, UINT8 PlayerNameLength, char[] PlayerName
+
+>**Additional Information:** Keep the unknown parameter as 0.
+
+* ### ServerQuit - ID: 138
+> **Parameters:** UINT16 wPlayerID, UINT8 reason
+
+>**Additional Information:** reasons: 0 = Timeout, 1 = Quit, 2 = Kick/Ban.
+
+* ### UpdateScoresAndPings - ID: 155
+> **Parameters:** UINT16 wPlayerID, INT32 score, UINT32 ping
+
+* ### ApplyPlayerAnimation - ID: 86
+> **Parameters:** UINT16 wPlayerID, UINT8 AnimLibLength, char AnimLib[], UINT8 AnimNameLength, char AnimName[], float fDelta, bool loop, bool lockx, bool locky, bool freeze, UINT32 dTime
+
+* ### ClearPlayerAnimation - ID: 87
+> **Parameters:** UINT16 wPlayerID
+
+* ### DeathBroadcast - ID: 166
+> **Parameters:** UINT16 wPlayerID
+
+* ### SetPlayerName - ID: 11
+> **Parameters:** UINT16 wPlayerID, UINT8 NameLength, char[] Name, UINT8 unknown
+
+>**Additional Information:** Keep the unknown parameter as 1.
+
+* ### SetPlayerPos - ID: 12
+> **Parameters:** float x, float y, float z
+
+* ### SetPlayerPosFindZ - ID: 13
+> **Parameters:** float x, float y, float z
+
+* ### SetPlayerSkillLevel - ID: 34
+> **Parameters:** UINT16 wPlayerID, UINT32 dSkillID, UINT16 wLevel
+
+* ### SetPlayerSkin - ID: 153
+> **Parameters:** UINT32 wPlayerID, UINT32 dSkinID
+
+* ### SetPlayerTime - ID: 29
+> **Parameters:** UINT8 bHour, UINT8 bSecond
+
+* ### SetPlayerSpecialAction - ID: 88
+> **Parameters:** UINT8 bActionID
+
+* ### SetPlayerWeather - ID: 152
+> **Parameters:** UINT8 bWeatherID
+
+* ### SetWorldBounds - ID: 17
+> **Parameters:** float max_x, float min_x, float max_y, float min_y
+
+* ### SetPlayerVelocity - ID: 90
+> **Parameters:** float x, float y, float z
+
+* ### TogglePlayerControllable - ID: 15
+> **Parameters:** UINT8 moveable
+
+>**Additional Information:** moveable must be 1 to enable and 0 to disable.
+
+* ### TogglePlayerSpectating - ID: 124
+> **Parameters:** UINT32 spectating
+
+>**Additional Information:** spectating must be 1 to enable and 0 to disable.
+
+* ### ToggleClock - ID: 30
+> **Parameters:** UINT8 toggle
+
+>**Additional Information:** toggle must be 1 to enable and 0 to disable.
+
+* ### SetPlayerTeam - ID: 69
+> **Parameters:** UINT16 wPlayerID, UINT8 bTeamID
+
+* ### PlayerPlaySound - ID: 16
+> **Parameters:** UINT32 soundid, float x, float y, float z
+
+* ### GivePlayerMoney - ID: 18
+> **Parameters:** UINT32 dMoney
+
+* ### ResetPlayerMoney - ID: 20
+> **Parameters:** There are no parameters, just send this RPC to the player you wish to reset the money.
+
+* ### ResetPlayerWeapons - ID: 21
+> **Parameters:** There are no parameters, just send this RPC to the player you wish to reset the weapons.
+
+* ### GivePlayerWeapon - ID: 22
+> **Parameters:** UINT32 dWeaponID, UINT32 dBullets
+
+* ### PlayAudioStream - ID: 41
+> **Parameters:** UINT8 UrlLength, char[] Url, float x, float y, float z, float radius, UINT8 UsePos
+
+>**Additional Information:** UINT8 UsePos must be 1 if you want the sound to play at the position it was set, otherwise send it as 0.
+
+* ### StopAudioStream - ID: 42
+> **Parameters:** There are no parameters, just send this RPC to the player you wish to stop the audio stream for.
+
+* ### RemoveBuilding - ID: 43
+> **Parameters:** UINT32 dObjectModel, float x, float y, float z, float radius
+
+* ### SetPlayerHealth - ID: 14
+> **Parameters:** float health
+
+* ### SetPlayerArmour - ID: 66
+> **Parameters:** float armour
+
+* ### SetPlayerAmmo - ID: 145
+> **Parameters:** UINT8 bWeaponID, UINT16 wAmmo
+
+* ### SetPlayerCameraBehindPlayer - ID: 162
+> **Parameters:** There are no parameters, just send this RPC to the player you wish to set the camera behind.
+
+* ### SetArmedWeapon - ID: 67
+> **Parameters:** UINT32 dWeaponID
+
+* ### WorldPlayerAdd - ID: 32
+> **Parameters:** UINT16 wPlayerID, uint8 team, UINT32 dSkinId, float PosX, float PosY, float PosZ, float facing_angle, UINT32 player_color, uint8 fighting_style
+
+* ### WorldPlayerRemove - ID: 163
+> **Parameters:** UINT16 wPlayerID
+
+* ### CreateExplosion - ID: 79
+> **Parameters:** float X, float Y, float Z, UINT16 wType, float radius
+
+* ### SendDeathMessage - ID: 55
+> **Parameters:** UINT16 wKillerID, UINT16 wPlayerID, UINT8 reason
+
+* ### SendClientMessage - ID: 93
+> **Parameters:** UINT32 dColor, UINT32 dMessageLength, char[] Message
+
+* ### SetPlayerDrunkLevel - ID: 35
+> **Parameters:** UINT32 dDrunkLevel
+
+* ### SetPlayerFightingStyle - ID: 89
+> **Parameters:** UINT16 wPlayerID, UINT8 fightstyle
+
+* ### SetPlayerInterior - ID: 156
+> **Parameters:** UINT8 bInteriorID
+
+* ### SetPlayerColor - ID: 72
+> **Parameters:** UINT16 wPlayerID, UINT32 dColor
+
+* ### ForceClassSelection - ID: 74
+> **Parameters:** There are no parameters, just send this RPC to the player you wish to force class selection for.
+
+* ### ToggleWidescreen - ID: 111
+> **Parameters:** bool enable
+
+* ### SetPlayerWantedLevel - ID: 133
+> **Parameters:** UINT8 bWantedLevel
+
+* ### SetPlayerCameraPos - ID: 157
+> **Parameters:** float lookposX, float lookposY, float lookposZ
+
+* ### SetPlayerCameraLookAt - ID: 158
+> **Parameters:** float lookposX, float lookposY, float lookposZ, UINT8 cutType
+
+## Spawn Info
+
+* ### SetSpawnInfo - ID: 68
+> **Parameters:** UINT8 byteTeam, INT32 iSkin, UINT8 unk, float X, float Y, float Z, FLOAT fRotation, INT32 iSpawnWeapons1, INT32 iSpawnWeapons2, INT32 iSpawnWeapons3, INT32 iSpawnWeaponsAmmo1, INT32 iSpawnWeaponsAmmo2, INT32 iSpawnWeaponsAmmo3
+
+* ### RequestClass - ID: 128
+> **Parameters:** UINT8 bRequestOutcome, UINT8 byteTeam, INT32 iSkin, UINT8 unk, float X, float Y, float Z, FLOAT fRotation, INT32 iSpawnWeapons1, INT32 iSpawnWeapons2, INT32 iSpawnWeapons3, INT32 iSpawnWeaponsAmmo1, INT32 iSpawnWeaponsAmmo2, INT32 iSpawnWeaponsAmmo3
+
+>**Additional Information:** if bRequestOutcome is false, it means the ClassID recieved was invalid, and the rest of the Bitstream is empty. The data after bRequestOutcome is identical to the one of SetSpawnInfo.
+
+
+## Spectate
+
+* ### SpectatePlayer - ID: 126
+> **Parameters:** UINT16 wPlayerID, UINT8 bSpecCamType
+
+* ### SpectateVehicle - ID: 127
+> **Parameters:** UINT16 wVehicleID, UINT8 bSpecCamType
+
+## Stunt Bonus
+
+* ### EnableStuntBonus - ID: 104
+> **Parameters:** UINT8 enable
+
+## TextDraws
+
+* ### SelectTextDraw - ID: 83
+> **Parameters:** UINT32 color, UINT8 enable
+
+>**Additional Information:** This RPC can be used to enable/disable TextDraw selection for clickable TextDraws. Use 1 to enable and 0 to disable.
+
+* ### TextDrawSetString - ID: 105
+> **Parameters:** UINT16 wTextDrawID, UINT16 TextLength, char[] Text
+
+* ### ShowTextDraw - ID: 134
+> **Parameters:** UINT16 wTextDrawID, UINT8 Flags, float fLetterWidth, float fLetterHeight, UINT32 dwLetterColor, float fLineWidth, float fLineHeight, UINT32 dwBoxColor, UINT8 Shadow, UINT8 Outline, UINT32 dwBackgroundColor, UINT8 Style, UINT8 Selectable, float fX, float fY, UINT16 wModelID, float fRotX, float fRotY, float fRotZ, float fZoom, UINT16 wColor1, UINT16 wColor2, UINT8 szTextLen, char[] szText
+
+* ### HideTextDraw - ID: 135
+> **Parameters:** UINT16 wTextDrawID
+
+## Vehicles
+
+* ### PlayerEnterVehicle - ID: 26
+> **Parameters:** UINT16 wPlayerID, UINT16 wVehicleID, UINT8 bIsPassenger
+
+* ### PlayerExitVehicle - ID: 154
+> **Parameters:** UINT16 wPlayerID, UINT16 wVehicleID
+
+* ### RemoveVehicleComponent - ID: 57
+> **Parameters:** UINT16 wVehicleID, UINT16 wComponentID
+
+* ### LinkVehicleToInterior - ID: 65
+> **Parameters:** UINT16 wVehicleID, UINT8 bInteriorID
+
+* ### PutPlayerInVehicle - ID: 70
+> **Parameters:** UINT16 wVehicleID, UINT8 bSeatID
+
+* ### RemovePlayerFromVehicle - ID: 71
+> **Parameters:** There are no parameters, just send this RPC to the player you wish to remove from a vehicle.
+
+* ### UpdateVehicleDamageStatus - ID: 106
+> **Parameters:** UINT16 wVehicleID, UINT32 panels, UINT32 doors, UINT8 lights, UINT8 tires
+
+* ### SetVehicleNumberPlate - ID: 123
+> **Parameters:** UINT16 wVehicleID, UINT8 PlateLength, char[] PlateText
+
+* ### SetVehicleHealth - ID: 147
+> **Parameters:** UINT16 wVehicleID, float Health
+
+* ### SetVehiclePos - ID: 159
+> **Parameters:** UINT16 wVehicleID, float x, float y, float z
+
+* ### SetVehicleZAngle - ID: 160
+> **Parameters:** UINT16 wVehicleID, float Angle
+
+* ### SetVehicleParams - ID: 161
+> **Parameters:** UINT16 wVehicleID, UINT8 bObjective, UINT8 bDoorsLocked
+
+* ### WorldVehicleAdd - ID: 164
+> **Parameters:** INT16 wVehicleID, INT32 ModelID, float X, float Y, float Z, float Angle, INT8 InteriorColor1, INT8 InteriorColor2, float Health, INT8 interior, INT32 DoorDamageStatus, INT32 PanelDamageStatus, INT8 LightDamageStatus, INT8 tireDamageStatus, INT8 addsiren, INT8 modslot0, INT8 modslot1, INT8 modslot2, INT8 modslot3, INT8 modslot4, INT8 modslot5, INT8 modslot6, INT8 modslot7, INT8 modslot8, INT8 modslot9, INT8 modslot10, INT8 modslot11, INT8 modslot12, INT8 modslot13, INT8 PaintJob, INT32 BodyColor1, INT32 BodyColor2
+
+* ### WorldVehicleRemove - ID: 165
+> **Parameters:** UINT16 wVehicleID
+
+## 3D Text Labels
+
+* ### Update3DTextLabel - ID: 58
+> **Parameters:** UINT16 wLabelID
+
+## World Time
+* ### SetWorldTime - ID: 94
+> **Parameters:** UINT8 bHour
+
+>**Additional Information:** Pretty much the same as SetPlayerTime, except it only sets the hour, and not minutes.
+
+## Targeting
+* ### SetTargeting - 170
+> **Parameters:**  bool bEnabled
+
+# Incoming RPCs
+
+## UpdateVehicleDamageStatus - 106
+> **Parameters:** UINT16 wVehicleID, UINT32 panels, UINT32 doors, UINT8 lights, UINT8 tires
+
+## EnterVehicle - 26
+> **Parameters:** UINT16 wVehicleID, UINT8 bIsPassenger
+
+>**Additional Information:** if bIsPassenger is 0, the player is about to enter the driver seat. If bIsPassenger is 1, the player is about to enter any of the passenger seats in the vehicle.
+
+## ExitVehicle - 154
+> **Parameters:** UINT16 wVehicleID
+
+## SendSpawn - 52
+> **Parameters:** No parameters.
+
+## SendChatMessage - 101
+> **Parameters:** UINT8 length, char[] ChatMessage
+
+## InteriorChangeNotification - 118
+> **Parameters:** UINT8 bInteriorID
+
+## SendDeathNotification - 53
+> **Parameters:** UINT8 bReason, UINT16 wKillerID
+
+## SendCommand - 50
+> **Parameters:** UINT32 length, char[] commandtext
+
+## SendDialogResponse - 62
+> **Parameters:** UINT16 wDialogID, UINT8 bResponse, INT16 wListItem, UINT8 bTextLength, char[] Text
+
+## ClientCheckResponse - 103
+> **Parameters:** UINT8 type, UINT32 arg, UINT8 response
+
+## GiveTakeDamage - 115
+> **Parameters:** bool bGiveOrTake, UINT16 wPlayerID, float damage_amount, UINT32 dWeaponID, UINT32 dBodypart
+
+>**Additional Information:** if bGiveOrTake is true, wPlayerID will receive the damage. If bGiveOrTake is false, wPlayerID will send the damage.
+
+## ClickMap - 119
+> **Parameters:** float X, float Y, float Z
+
+## RequestClass - 128
+> **Parameters:** UINT16 wClassID
+
+## RequestSpawn - 129
+> **Parameters:** No parameters.
+
+## OnPlayerSelectedMenuRow - 132
+> **Parameters:** UINT8 row
+
+## OnPlayerExitedMenu - 140
+> **Parameters:** No parameters.
+
+## OnPlayerPickupPickup - 131
+> **Parameters:** UINT32 dPickupID
+
+## OnPlayerEditAttachedObject- 116
+> **Parameters:** UINT32 response, UINT32 index, UINT32 model, UINT32 bone, float positionX, float positionY, float positionZ, float rotationX, float rotationY, float rotationZ, float scaleX, float scaleY, float scaleZ, INT32 color1, INT32 color2
+
+## OnPlayerEditObject - 117
+> **Parameters:** bool PlayerObject, UINT16 objectid, UINT32 response, float positionX, float positionY, float positionZ, float rotationX, float rotationY, float rotationZ
+
+>**Additional Information:** if PlayerObject is true, it means the object edited is a player object, otherwise it would be false.
+
+## UpdateScoresAndPings - 155
+> **Parameters:** No parameters.
+
+## ClientJoin - 25
+> **Parameters:** INT32 iVersion, UINT8 byteMod, UINT8 byteNicknameLen, char NickName[], UINT32 uiClientChallengeResponse, UINT8 byteAuthKeyLen, char auth_key[], UINT8 iClientVerLen, char ClientVersion[]
+
+## NPCJoin - 54
+> **Parameters:** INT32 iVersion, UINT8 byteMod, UINT8 byteNicknameLen, char NickName[], UINT32 uiClientChallengeResponse
+
+>**Additional Information:** this RPC will only get sent by NPCs.
+
+## OnCameraTarget - 168
+> **Parameters:** UINT16 ObjectTarget, UINT16 VehicleTarget, UINT16 PlayerTarget, UINT16 ActorTarget
+
+>**Additional Information:** This will be sent when an entity is in view of the camera. Multiple things can be shown at the same time. If something is not in view, the target will be 65535.
